@@ -1,0 +1,63 @@
+<div class="sct-body">
+  <header class="sct-toolbar">
+    <label class="sct-focus">
+      <input type="checkbox" data-action="toggleFocus" {{checked hideFocus}}>
+      I have a spellcasting focus or component pouch
+    </label>
+    {{#if notReady}}
+    <span class="sct-summary sct-bad"><i class="fas fa-triangle-exclamation"></i> {{notReady}} spell(s) missing components</span>
+    {{else}}
+    <span class="sct-summary sct-good"><i class="fas fa-check"></i> All components on hand</span>
+    {{/if}}
+  </header>
+
+  <div class="sct-scroll">
+    {{#each groups}}
+    <section class="sct-group sct-{{key}}">
+      <h3>{{label}} <span class="sct-count">({{spells.length}})</span></h3>
+      <p class="sct-hint">{{hint}}</p>
+
+      {{#if spells.length}}
+      <table class="sct-table">
+        <thead>
+          <tr>
+            <th class="sct-name">Spell</th>
+            <th class="sct-lvl">Lvl</th>
+            <th>Component</th>
+            <th class="sct-cost">Cost</th>
+            <th class="sct-flag" title="Consumed">Used up</th>
+            <th class="sct-prep">Prepared</th>
+            <th class="sct-inv">Inventory item</th>
+            <th class="sct-status">Can cast?</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each spells}}
+          <tr data-item-id="{{id}}" class="sct-row-{{state}}">
+            <td class="sct-name">
+              <a data-action="openSpell"><img src="{{img}}" alt=""> {{name}}</a>
+            </td>
+            <td class="sct-lvl">{{levelLabel}}</td>
+            <td class="sct-text">{{text}}</td>
+            <td class="sct-cost">{{costLabel}}</td>
+            <td class="sct-flag">{{#if consumed}}<i class="fas fa-fire" title="Consumed when cast"></i>{{/if}}</td>
+            <td class="sct-prep">{{prepLabel}}</td>
+            <td class="sct-inv">
+              <select class="sct-link">
+                {{#each options}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+            </td>
+            <td class="sct-status sct-state-{{state}}">{{statusLabel}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{else}}
+      <p class="sct-empty">None.</p>
+      {{/if}}
+    </section>
+    {{/each}}
+  </div>
+</div>
