@@ -39,6 +39,12 @@ Under **Configure Settings → Spell Components Tracker**:
 - **Component check when casting:** Warn (default), Block the cast, or Off.
 - **Auto-consume components:** on by default.
 
+## Feedback
+
+Ideas and bugs are welcome: [open an issue](https://github.com/mhyde777/spell-components-tracker/issues/new/choose) and pick
+**Feature request** or **Bug report**. This module doesn't take code contributions, so please don't
+open pull requests.
+
 ## License
 
 MIT
